@@ -7,6 +7,12 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.11 - 2026-12-03
+
+### Security
+
+- Require Net::SSH 8.1.2 or newer for SSH connections.
+
 ## 0.9.10 - 2026-11-15
 
 ### Fixed
