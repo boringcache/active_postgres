@@ -3,7 +3,7 @@
 Bug reports and focused pull requests are welcome. For a security issue, follow
 [SECURITY.md](SECURITY.md) instead of opening a public issue.
 
-Set up Ruby 4.0.6, install the bundle, and run the local verification commands:
+Set up Ruby 4.0.10, install the bundle, and run the local verification commands:
 
 ```sh
 bundle install
