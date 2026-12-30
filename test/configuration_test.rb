@@ -170,6 +170,16 @@ class ConfigurationTest < Minitest::Test
     assert config.validate!
   end
 
+  def test_pgbackrest_archive_queue_limit_must_be_a_size_pgbackrest_accepts
+    limit = ->(value) { build_config('components' => { 'pgbackrest' => { 'enabled' => true, 'archive_push_queue_max' => value } }) }
+
+    ['64GiB', '64gb', '64G', 1_048_576, '4PiB'].each { |value| assert limit.call(value).validate!, value }
+    ['64 gigabytes', '64Gi', '0', '5PiB', "1\u212AiB"].each do |value|
+      error = assert_raises(ActivePostgres::Error, value) { limit.call(value).validate! }
+      assert_match(/archive_push_queue_max must be a size/i, error.message)
+    end
+  end
+
   def test_pgbackrest_block_backups_require_bundling
     config = build_config(
       'components' => {

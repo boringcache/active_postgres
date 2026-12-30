@@ -108,6 +108,18 @@ class PgBackRestTemplatesTest < Minitest::Test
     assert_includes content, 'pg1-socket-path=/var/run/postgresql'
   end
 
+  def test_conf_archive_queue_limit
+    content = render_conf(repo_type: 'local', archive_push_queue_max: '64GiB')
+
+    assert_includes content, 'archive-push-queue-max=64GiB'
+  end
+
+  def test_conf_omits_archive_queue_limit_by_default
+    content = render_conf(repo_type: 'local')
+
+    refute_includes content, 'archive-push-queue-max'
+  end
+
   def test_conf_custom_process_max
     content = render_conf(repo_type: 'local', process_max: 4)
 

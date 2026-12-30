@@ -220,6 +220,24 @@ components:
     # schedule_incremental: "0 * * * *"
 ```
 
+When the backup repository is unreachable, PostgreSQL keeps every WAL segment it
+cannot archive, and the WAL volume fills. Set `archive_push_queue_max` to limit
+that queue:
+
+```yaml
+components:
+  pgbackrest:
+    archive_push_queue_max: 64GiB
+```
+
+pgBackRest checks the limit when an archive run starts. If the WAL waiting to be
+archived is larger than the limit, pgBackRest reports every waiting segment to
+PostgreSQL as archived and drops it, so PostgreSQL can remove those files.
+Point-in-time recovery cannot cross the dropped segments; take a new backup once
+archiving works again. The queue can grow past the limit between checks, so
+choose a size well below the free space on the WAL volume. The limit is off
+unless you set it.
+
 pgBackRest setup installs cron, enables it at boot, and checks that it is active.
 Backup schedules run only on the primary; configured log-archive schedules run
 on each database host.
