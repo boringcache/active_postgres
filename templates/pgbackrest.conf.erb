@@ -68,6 +68,9 @@ log-path=/var/log/pgbackrest
 process-max=<%= pgbackrest_config[:process_max] || 2 %>
 archive-async=y
 spool-path=/var/spool/pgbackrest
+<% if pgbackrest_config[:archive_push_queue_max] %>
+archive-push-queue-max=<%= pgbackrest_config[:archive_push_queue_max] %>
+<% end %>
 
 # Start the backup checkpoint promptly.
 start-fast=y
