@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.9.12 - 2026-12-30
+
 ### Added
 
 - Add `pgbackrest.archive_push_queue_max`. It writes pgBackRest's `archive-push-queue-max`. pgBackRest checks the limit when an archive run starts; if the WAL waiting to be archived is larger, it drops the whole waiting queue so PostgreSQL can remove the files. An unreachable backup repository then costs point-in-time recovery across the dropped WAL and is less likely to fill the WAL volume. The queue can pass the limit between checks, so set it well below the free space on the WAL volume. The limit is off by default.
